@@ -1,9 +1,17 @@
 Java.perform(function () {
     console.log("[*] Skrypt Fridy uruchomiony w com.mobilesec.lab");
 
-    var RootDetector = Java.use("com.mobilesec.lab.RootDetector");
-    RootDetector.isDeviceRooted.implementation = function () {
-        console.log("[!] Przechwycono RootDetector.isDeviceRooted() -> zwracam false");
-        return false;
-    };
+    Java.enumerateLoadedClasses({
+        onMatch: function (className) {
+            if (
+                className.indexOf("RootDetector") !== -1 ||
+                className.indexOf("Networking") !== -1
+            ) {
+                console.log("[+] Znaleziono klasę: " + className);
+            }
+        },
+        onComplete: function () {
+            console.log("[*] Zakończono skanowanie klas.");
+        }
+    });
 });
